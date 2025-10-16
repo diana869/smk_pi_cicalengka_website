@@ -1,0 +1,25 @@
+{% block content %}
+    {# ... kode lainnya ... #}
+
+    {% if tautan %}
+        <h2>{{ tautan.judul }}</h2>
+        <hr>
+        
+        {# Tampilkan foto jika ada #}
+        {% if tautan.foto_halaman %}
+            <div class="text-center my-4">
+                <img src="{{ tautan.foto_halaman.url }}" alt="{{ tautan.judul }}" class="img-fluid">
+            </div>
+        {% endif %}
+
+        {# Tampilkan deskripsi #}
+        <p class="text-muted">
+            {{ tautan.deskripsi_konten|linebreaksbr|safe }} 
+        </p>
+
+    {% else %}
+        <div class="alert alert-warning text-center">
+            Konten Profil Belum Dibuat di Admin!
+        </div>
+    {% endif %}
+{% endblock content %}

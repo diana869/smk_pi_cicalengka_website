@@ -1,0 +1,19 @@
+# File Log, Cache, dan OS
+*~
+__pycache__
+myvenv
+.venv
+.DS_Store
+
+# Django
+*.log
+*.pot
+*.pyc
+.sqlite3 # File database SQLite (JANGAN diunggah ke publik!)
+staticfiles/
+media/
+migrations/
+
+# Environment Variables
+.env
+db.sqlite3

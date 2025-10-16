@@ -1,0 +1,36 @@
+{% extends 'website_profil/base.html' %}
+{% load static %}
+
+{# Ganti title dengan judul program #}
+{% block title %}{{ tautan.judul }}{% endblock title %}
+
+{% block content %}
+    <div class="row my-5">
+        <div class="col-md-12">
+            
+            <h1 class="mb-4 text-center">{{ tautan.judul }}</h1>
+            <hr>
+
+            {# TAMPILKAN FOTO UTAMA JIKA ADA #}
+            {% if tautan.foto_utama %}
+                <div class="text-center my-4">
+                    {# Perhatikan: field foto di model baru adalah 'foto_utama' #}
+                    <img 
+                        src="{{ tautan.foto_utama.url }}" 
+                        alt="Foto Program {{ tautan.judul }}" 
+                        class="img-fluid rounded shadow-sm"
+                        style="max-height: 400px; object-fit: cover;"
+                    >
+                </div>
+            {% endif %}
+
+            {# TAMPILKAN DESKRIPSI LENGKAP #}
+            <div class="mt-5 text-dark">
+                {# Menggunakan linebreaksbr untuk paragraf dan safe jika ada HTML/list #}
+                {{ tautan.deskripsi_konten|linebreaksbr|safe }}
+            </div>
+            
+
+        </div>
+    </div>
+{% endblock content %}

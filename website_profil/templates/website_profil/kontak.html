@@ -1,0 +1,52 @@
+{% extends 'website_profil/base.html' %}
+{% load static %}
+
+{% block title %}Kontak Kami{% endblock title %}
+      
+{% block content %}
+    <div class="bg-dark text-white p-1 rounded-3 mb-4" 
+        style="background-image: url('{% static "img/beranda-banner.jpg" %}'); 
+               background-size: cover; 
+               background-position: center;">
+        
+        <h1 class="banner-judul-kecil fw-bold">
+           Kontak Kami
+        </h1>
+        
+    </div>
+
+    <div class="row my-5">
+        <div class="col-md-6">
+            <h2>Hubungi SMK Putra Indonesia</h2>
+            <hr>
+            <p>Kami siap melayani informasi terkait pendaftaran siswa baru, kegiatan akademik, dan kerjasama.</p>
+            
+            <div class="list-group">
+                <li class="list-group-item">
+                    <i class="fas fa-map-marker-alt me-2"></i> <strong>Alamat:</strong> {{ alamat }}
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-phone-alt me-2"></i> <strong>Telepon:</strong> {{ telepon }}
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-envelope me-2"></i> <strong>Email:</strong> {{ email }}
+                </li>
+            </div>
+        </div> 
+
+        <div class="col-md-6">
+            <h2>Lokasi Kami</h2>
+            <hr>
+            <div class="ratio ratio-16x9">
+                <iframe src="{{ link_maps }}" 
+                        width="600" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

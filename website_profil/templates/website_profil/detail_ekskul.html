@@ -1,0 +1,36 @@
+{% extends 'website_profil/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }}{% endblock title %}
+
+{% block content %}
+    <div class="row my-5">
+        <div class="col-md-12">
+            
+            <h1 class="mb-4">{{ ekskul.judul }}</h1>
+            <hr>
+
+            {# TAMPILKAN FOTO UTAMA #}
+            {% if ekskul.foto_ekskul %}
+                <div class="text-center my-4">
+                    <img 
+                        src="{{ ekskul.foto_ekskul.url }}" 
+                        alt="Foto Ekskul {{ ekskul.judul }}" 
+                        class="img-fluid rounded shadow-sm"
+                        style="max-height: 400px; object-fit: cover;"
+                    >
+                </div>
+            {% endif %}
+
+            {# TAMPILKAN DESKRIPSI #}
+            <div class="mt-5 text-dark">
+                {{ ekskul.deskripsi_ekskul|linebreaksbr|safe }}
+            </div>
+            
+            <p class="mt-5 small text-muted">
+                Sumber data: Admin Panel
+            </p>
+
+        </div>
+    </div>
+{% endblock content %}

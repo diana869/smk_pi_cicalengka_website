@@ -1,0 +1,52 @@
+{% extends 'website_profil/base.html' %}
+{% load static %}
+
+{% block title %}Tentang Kami{% endblock title %}
+
+{% block content %}
+    <div class="row my-5">
+        <div class="col-md-12">
+            
+            {% if data_tentang_kami %}
+                <h1 class="mb-4 text-center">{{ data_tentang_kami.judul }}</h1>
+                <hr>
+
+                {# TAMPILKAN FOTO UTAMA JIKA ADA #}
+                {% if data_tentang_kami.foto_sekolah %}
+                    <div class="text-center my-4">
+                        <img 
+                            src="{{ data_tentang_kami.foto_sekolah.url }}" 
+                            alt="{{ data_tentang_kami.judul }}" 
+                            class="img-fluid rounded shadow-sm"
+                            style="max-height: 450px; object-fit: cover;"
+                        >
+                    </div>
+                {% endif %}
+
+                {# TAMPILKAN DESKRIPSI LENGKAP #}
+                <div class="mt-5 text-dark">
+                    {{ data_tentang_kami.deskripsi_utama|linebreaksbr|safe }}
+                </div>
+                
+                {% if data_tentang_kami.visi_misi_link %}
+                    <div class="text-center mt-4">
+                        <a href="{{ data_tentang_kami.visi_misi_link }}" target="_blank" class="btn btn-success btn-lg">
+                            Unduh Visi & Misi Kami
+                        </a>
+                    </div>
+                {% endif %}
+                
+                <p class="mt-5 small text-muted text-center">
+                    Terakhir diubah: {{ data_tentang_kami.terakhir_diubah|date:"d F Y, H:i" }}
+                </p>
+
+            {% else %}
+                <div class="alert alert-warning text-center">
+                    Konten Tentang Kami belum diatur di Admin.
+                </div>
+            {% endif %}
+            
+
+        </div>
+    </div>
+{% endblock content %}

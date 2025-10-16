@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <title>SMK PI - {% block title %}{% endblock title %}</title>
+
+    <style>
+        .navbar {
+            box-shadow: 0 2px 4px rgba(0,0,0,.04);
+        }
+
+        body {
+            /* Warna cadangan */
+            background-color: #f0f0f0; 
+            background-repeat: repeat;
+            background-size: auto;
+            background-attachment: fixed;
+            
+            /* Terapkan gambar dari ADMIN jika ada */
+            {% if SITE_SETTINGS and SITE_SETTINGS.gambar_background %}
+                background-image: url("{{ SITE_SETTINGS.gambar_background.url }}");
+            {% else %}
+                /* Jika tidak ada gambar di Admin, gunakan gambar default statis */
+                /* Pastikan Anda memiliki static/img/background_default.jpg */
+                background-image: url("{% static 'img/background_default.jpg' %}");
+            {% endif %}
+        }
+        
+        /* Memberikan latar belakang semi-transparan pada konten utama agar teks mudah dibaca */
+        .container.my-4 {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding-top: 20px !important;
+            padding-bottom: 20px !important;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    
+    </style>
+</head>
+<body>
+
+    <header class="bg-light border-bottom p-2">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="small">
+                <span class="me-3">📍 Jl.Ir H Djuanda No 36,Desa Cikuya, Kec.cicalengka,Kab.Bandung</span>
+                <span>📞 082118311674/085659686903</span>
+            </div>
+            <div>
+                <a href="#" class="btn btn-light btn-sm"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="btn btn-light btn-sm"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="btn btn-light btn-sm"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'beranda' %}">
+                <img src="{% static 'img/logo-smkpi.jpg' %}" 
+                alt="Logo SMK PI" 
+                height="35" 
+                style="margin-right: 10px;">
+                <span class="ms-2 fw-bold text-dark">SMK PUTRA INDONESIA</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'beranda' %}">Beranda</a>
+                    </li>
+                    <li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownProfil" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Profil
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="navbarDropdownProfil">
+        
+        {% for tautan in TAUTAN_PROFIL %}
+            <li>
+                <a class="dropdown-item" href="{{ tautan.get_absolute_url }}">
+                    {{ tautan.judul }}
+                </a>
+            </li>
+        {% empty %}
+            <li><a class="dropdown-item" href="#">Profil Belum Diatur</a></li>
+        {% endfor %}
+    </ul>
+</li>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUnggulan" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Program Unggulan
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="navbarDropdownUnggulan">
+        {% for program in PROGRAM_UNGGULAN %}
+            <li>
+                <a class="dropdown-item" href="{{ program.get_absolute_url }}">
+                    {{ program.judul }}
+                </a>
+            </li>
+        {% empty %}
+            <li><a class="dropdown-item" href="#">Belum Ada Program</a></li>
+        {% endfor %}
+    </ul>
+</li>
+
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownJurusan" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        Jurusan
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="navbarDropdownJurusan">
+        {% for jurusan in DAFTAR_JURUSAN %}
+            <li>
+                <a class="dropdown-item" href="{{ jurusan.get_absolute_url }}">
+                    {{ jurusan.judul }}
+                </a>
+            </li>
+        {% empty %}
+            <li><a class="dropdown-item" href="#">Belum Ada Jurusan</a></li>
+        {% endfor %}
+    </ul>
+</li>
+
+                    <li class="nav-item dropdown">
+                         <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownEkskul" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                             Ekstrakurikuler
+                         </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownEkskul">
+                                 {# LOOPING DATA DARI CONTEXT PROCESSOR #}
+                                 {% for ekskul in DAFTAR_EKSKUL %}
+                                    <li>
+                                        <a class="dropdown-item" href="{{ ekskul.get_absolute_url }}">
+                                             {{ ekskul.judul }}
+                                        </a>
+                                    </li>
+                                {% empty %}
+                                    <li><a class="dropdown-item" href="#">Belum ada Ekskul aktif</a></li>
+                                {% endfor %}
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                         <a class="nav-link" href="{% url 'halaman_tentang_kami' %}">Tentang Kami</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'daftar_berita' %}">Berita</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'kontak' %}">Kontak</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4"> 
+        {% block content %}
+        {% endblock content %}
+    </main> 
+    
+    <footer class="bg-dark text-white pt-4 pb-2 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-uppercase border-bottom pb-2">SMK Putra Indonesia</h5>
+                    <p>
+                        Jl.Ir H Djuanda No 36,Desa Cikuya, Kec.Cicalengka,Kab.Bandung <br>
+                        Telepon: 82118311674/085659686903 <br>
+                        Email: info@smkpi.sch.id <br>
+                    </p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-uppercase border-bottom pb-2">Link Cepat</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'beranda' %}" class="text-white text-decoration-none">Beranda</a></li>
+                        <li><a href="{% url 'daftar_berita' %}" class="text-white text-decoration-none">Berita</a></li>
+                        <li><a href="{% url 'kontak' %}" class="text-white text-decoration-none">Kontak</a></li>
+                        <li><a href="{% url 'halaman_tentang_kami' %}" class="text-white text-decoration-none">Tentang Kami</a></li>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-uppercase border-bottom pb-2">Sosial Media</h5>
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                </div>
+            </div>
+            
+            <hr class="my-3 border-secondary">
+
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-0 text-white" style="font-size: 0.85rem;">
+                        &copy; 2025 SMK Putra Indonesia. All Rights Reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>

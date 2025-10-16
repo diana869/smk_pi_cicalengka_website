@@ -1,0 +1,43 @@
+{% extends 'website_profil/base.html' %}
+{% load static %}
+
+{% block title %}Berita Terbaru{% endblock title %}
+
+{% block content %}
+    <div class="bg-dark text-white p-1 rounded-3 mb-4" 
+        style="background-image: url('{% static "img/beranda-banner.jpg" %}'); 
+               background-size: cover; 
+               background-position: center;">
+        
+        <h1 class="banner-judul-kecil fw-bold">
+            Berita & Pengumuman SMK PI
+        </h1>
+        
+    </div>
+   
+    
+    {% for berita in semua_berita %}
+        <div class="card mb-3">
+            <div class="row g-0">
+                {% if berita.foto_utama %}
+                <div class="col-md-4">
+                    <img src="{{ berita.foto_utama.url }}" class="img-fluid rounded-start" alt="{{ berita.judul }}">
+                </div>
+                {% endif %}
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ berita.judul }}</h5>
+                        <p class="card-text text-muted small">
+                            Dipublikasi: {{ berita.tanggal_publikasi|date:"d F Y" }} | Oleh: {{ berita.penulis }}
+                        </p>
+                        <p class="card-text">{{ berita.isi|truncatechars:150 }}</p>
+                        <a href="{% url 'detail_berita' slug=berita.slug %}" class="btn btn-primary btn-sm">Baca Selengkapnya</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <p>Belum ada berita terbaru saat ini.</p>
+    {% endfor %}
+    
+{% endblock content %}

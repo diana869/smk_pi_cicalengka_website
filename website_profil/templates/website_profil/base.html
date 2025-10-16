@@ -69,17 +69,18 @@
                 alt="Logo SMK PI" 
                 height="35" 
                 style="margin-right: 10px;">
-                <span class="ms-2 fw-bold text-dark">SMK PUTRA INDONESIA</span>
+                <span class="ms-2 fw-bold text-dark" style="font-size: 1.0rem;">SMK PUTRA INDONESIA CICALENGKA</span> 
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
+            
             <div class="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
                 <ul class="navbar-nav">
-                    <li class="nav-item">
+                    <li class="nav-item mx-2">
                         <a class="nav-link" href="{% url 'beranda' %}">Beranda</a>
                     </li>
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown mx-2">
     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownProfil" role="button" data-bs-toggle="dropdown" aria-expanded="false">
         Profil
     </a>
@@ -97,7 +98,7 @@
     </ul>
 </li>
 
-<li class="nav-item dropdown">
+<li class="nav-item dropdown mx-2">
     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUnggulan" role="button" data-bs-toggle="dropdown" aria-expanded="false">
         Program Unggulan
     </a>
@@ -114,7 +115,7 @@
     </ul>
 </li>
 
-<li class="nav-item dropdown">
+<li class="nav-item dropdown mx-2">
     <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownJurusan" role="button" data-bs-toggle="dropdown" aria-expanded="false">
         Jurusan
     </a>
@@ -131,7 +132,7 @@
     </ul>
 </li>
 
-                    <li class="nav-item dropdown">
+                    <li class="nav-item dropdown mx-2">
                          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownEkskul" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                              Ekstrakurikuler
                          </a>
@@ -149,16 +150,17 @@
                         </ul>
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'daftar_berita' %}">Berita</a>
+                    </li>
+                    <li class="nav-item mx-2">
+                        <a class="nav-link" href="{% url 'kontak' %}">Kontak</a>
+                    </li>
+
+                     <li class="nav-item mx-2">
                          <a class="nav-link" href="{% url 'halaman_tentang_kami' %}">Tentang Kami</a>
                     </li>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'daftar_berita' %}">Berita</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{% url 'kontak' %}">Kontak</a>
-                    </li>
                 </ul>
             </div>
         </div>
